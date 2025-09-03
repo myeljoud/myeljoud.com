@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main className="relative flex min-h-screen overflow-hidden tablet:items-center tablet:justify-center">
       <div className="absolute -left-[46rem] hidden w-[60rem] tablet:block laptop:-left-[48rem] laptop:w-[70rem]">
-        <Image src={typographyPile} alt="Typography pile" priority />
+        <Image priority src={typographyPile} alt="Typography pile" />
       </div>
 
       <div className="max-w-2xl px-4 pt-20 tablet:ms-60 tablet:px-8 tablet:pt-0 laptop:ms-96">
