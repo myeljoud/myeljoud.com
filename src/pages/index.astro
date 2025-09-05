@@ -1,16 +1,68 @@
 ---
-import '../styles/global.css'
+import { Image } from 'astro:assets'
+
+import typographyPile from '~/assets/illustrations/typography-pile-dark.svg'
+import Logo from '~/components/logo.astro'
+import Layout from '~/layouts/layout.astro'
+import { REFERENCES } from '~/lib/constants'
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+	<main
+		class="relative flex min-h-screen overflow-hidden tablet:items-center tablet:justify-center"
+	>
+		<div
+			class="absolute -left-[46rem] hidden w-[60rem] tablet:block laptop:-left-[48rem] laptop:w-[70rem]"
+		>
+			<Image src={typographyPile} alt="Typography pile illustration" />
+		</div>
+
+		<div
+			class="max-w-2xl px-4 pt-20 tablet:ms-60 tablet:px-8 tablet:pt-0 laptop:ms-96"
+		>
+			<Logo />
+
+			<p class="mt-6 tracking-tight text-gray-300">
+				I'm Mohamed Yahye, a design engineer who hearts craft, care and quality
+				based in Nouakchott. I work at{' '}
+				<a
+					href="https://next.mr"
+					target="_blank"
+					class="font-bold text-white hover:underline"
+				>
+					Next Technology,
+				</a>
+				<a
+					href="https://sellety.com"
+					target="_blank"
+					class="font-bold text-white hover:underline"
+				>
+					Sellety
+				</a>{' '}
+				and freelance whenever possible. This is my tiny home on the internet, where
+				I share what I&apos;m learning about shipping great products, becoming a
+				better developer and growing a career in tech.
+			</p>
+
+			<div
+				class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 tablet:gap-8"
+			>
+				{
+					REFERENCES.map(({ src, alt, title }) => {
+						return (
+							<span class="hover:opacity-80">
+								<Image alt={alt} title={title} src={src} />
+							</span>
+						)
+					})
+				}
+			</div>
+		</div>
+
+		<div
+			class="absolute -bottom-32 left-1/2 w-[54rem] -translate-x-1/2 tablet:hidden"
+		>
+			<Image src={typographyPile} alt="Typography pile illustration" />
+		</div>
+	</main>
+</Layout>

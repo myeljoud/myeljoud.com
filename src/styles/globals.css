@@ -1,1 +1,15 @@
 @import 'tailwindcss';
+
+@theme {
+	--font-main: var(--font-jetbrains-mono);
+
+	--breakpoint-*: initial;
+	--breakpoint-tablet: 640px;
+	--breakpoint-laptop: 1024px;
+}
+
+body {
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	@apply font-main bg-gray-900 text-gray-50;
+}

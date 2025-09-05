@@ -1,0 +1,50 @@
+---
+import { Font } from 'astro:assets'
+
+import '~/styles/globals.css'
+
+const { title } = Astro.props
+
+const _title = title ?? 'Mohamed Yahye El Joud | myeljoud.com'
+const description =
+	"Mohamed Yahye, a developer and designer. This is my tiny home on the internet, where I share what I'm learning about shipping great products, becoming a better developer and growing a career in tech."
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{_title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" href="/favicon.ico" />
+
+		<Font cssVariable="--font-jetbrains-mono" preload />
+
+		<!-- Web analytics -->
+		<script
+			is:inline
+			data-goatcounter="https://myeljoud.goatcounter.com/count"
+			async
+			src="//gc.zgo.at/count.js"></script>
+
+		<!-- Open Graph tags -->
+		<meta property="og:url" content="https://myeljoud.com" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={_title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content="/thumbnail.png" />
+
+		<!-- Twitter Meta Tags -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta property="twitter:domain" content="myeljoud.com" />
+		<meta property="twitter:url" content="https://myeljoud.com" />
+		<meta name="twitter:title" content={_title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content="/twitter-banner.png" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
